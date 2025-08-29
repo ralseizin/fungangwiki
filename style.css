@@ -1,0 +1,480 @@
+/* --- CONFIGURAÇÕES GLOBAIS E VARIÁVEIS --- */
+:root {
+    --primary-color: #7F00FF; /* Roxo */
+    --secondary-color: #FFC300; /* Amarelo */
+    --text-color-light: #ffffff;
+    --text-color-dark: #333;
+    --bg-color-light: #f4f4f4;
+    --footer-green: #2e7d32; /* Verde escuro para o sub-rodapé */
+    --shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 80px; /* Evita que o menu fixo cubra os títulos */
+}
+
+body {
+    font-family: Arial, sans-serif;
+    line-height: 1.6;
+    color: var(--text-color-dark);
+}
+
+.container {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+/* --- CABEÇALHO E NAVEGAÇÃO --- */
+.main-header {
+    background-color: var(--primary-color);
+    color: var(--text-color-light);
+    height: 60px; /* Menu fino */
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 1000;
+    box-shadow: var(--shadow);
+}
+
+.main-nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    height: 100%;
+}
+
+.logo {
+    color: var(--text-color-light);
+    text-decoration: none;
+    font-size: 1.5rem;
+    font-weight: bold;
+}
+
+.nav-menu {
+    display: flex;
+    list-style: none;
+}
+
+.nav-menu li {
+    margin-left: 20px;
+}
+
+.nav-menu a {
+    color: var(--text-color-light);
+    text-decoration: none;
+    font-weight: bold;
+    transition: color 0.3s ease;
+}
+
+.nav-menu a:hover {
+    color: var(--secondary-color);
+}
+
+.hamburger {
+    display: none; /* Escondido em telas grandes */
+    background: none;
+    border: none;
+    color: var(--text-color-light);
+    font-size: 1.5rem;
+    cursor: pointer;
+}
+
+/* --- BANNER PRINCIPAL --- */
+.banner {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 60vh;
+    text-align: center;
+    color: var(--text-color-light);
+    background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+    padding-top: 60px; /* Espaçamento por causa do menu fixo */
+   
+}
+
+.banner-content h1 {
+    font-size: 3rem;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+}
+
+.banner-content p {
+    font-size: 1.2rem;
+    margin-top: 10px;
+}
+
+/* --- SEÇÕES PADRÃO --- */
+.section-container {
+    padding: 60px 0;
+}
+
+.section-container h2 {
+    text-align: center;
+    font-size: 2.5rem;
+    margin-bottom: 40px;
+    color: var(--primary-color);
+}
+
+.bg-light {
+    background-color: var(--bg-color-light);
+}
+
+/* --- QUEM SOMOS --- */
+.quem-somos-content {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+}
+
+.avatar {
+    width: 150px;
+    height: 150px;
+    border-radius: 50%;
+    border: 4px solid var(--primary-color);
+}
+
+/* --- CARDS DE CONTEÚDO --- */
+.cards-container {
+    display: flex;
+    justify-content: space-between;
+    gap: 20px;
+}
+
+.card {
+    background: #fff;
+    padding: 30px;
+    border-radius: 10px;
+    box-shadow: var(--shadow);
+    text-align: center;
+    flex-basis: 31%;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 8px 15px rgba(0, 0, 0, 0.15);
+}
+
+.card-icon {
+    font-size: 3rem;
+    color: var(--primary-color);
+    margin-bottom: 20px;
+}
+
+.card h3 {
+    font-size: 1.5rem;
+    margin-bottom: 15px;
+}
+
+.btn-card {
+    display: inline-block;
+    margin-top: 20px;
+    padding: 10px 20px;
+    background-color: var(--primary-color);
+    color: var(--text-color-light);
+    text-decoration: none;
+    border-radius: 5px;
+    transition: background-color 0.3s ease;
+}
+
+.btn-card:hover {
+    background-color: #5e00bf;
+}
+
+/* --- CONTATO --- */
+#contato {
+    text-align: center;
+}
+.btn-contact {
+    display: inline-block;
+    margin-top: 20px;
+    padding: 12px 25px;
+    font-size: 1.1rem;
+    background-color: var(--secondary-color);
+    color: var(--text-color-dark);
+    font-weight: bold;
+    text-decoration: none;
+    border-radius: 5px;
+    transition: transform 0.3s ease;
+}
+.btn-contact:hover {
+    transform: scale(1.05);
+}
+
+/* --- RODAPÉ --- */
+.main-footer {
+    background-color: #333;
+    color: #ccc;
+    padding: 40px 0;
+}
+
+.footer-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 30px;
+}
+
+.footer-box h3 {
+    color: var(--text-color-light);
+    margin-bottom: 15px;
+    border-bottom: 2px solid var(--secondary-color);
+    padding-bottom: 5px;
+    display: inline-block;
+}
+
+.footer-box ul {
+    list-style: none;
+}
+
+.footer-box a {
+    color: #ccc;
+    text-decoration: none;
+    transition: color 0.3s ease;
+}
+
+.footer-box a:hover {
+    color: var(--secondary-color);
+}
+
+/* --- SUB-RODAPÉ --- */
+.sub-footer {
+    background-color: var(--footer-green);
+    color: var(--text-color-light);
+    padding: 20px 0;
+}
+
+.sub-footer-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.social-links a {
+    color: var(--text-color-light);
+    font-size: 1.5rem;
+    margin-right: 15px;
+    transition: color 0.3s ease;
+}
+
+.social-links a:hover {
+    color: var(--secondary-color);
+}
+
+/* --- BANNER DE COOKIES --- */
+#cookie-banner {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    background-color: rgba(0, 0, 0, 0.85);
+    color: var(--text-color-light);
+    padding: 15px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 20px;
+    z-index: 1001;
+    transition: bottom 0.5s ease;
+}
+
+#cookie-banner.hidden {
+    bottom: -100px;
+}
+
+#cookie-banner a {
+    color: var(--secondary-color);
+    text-decoration: underline;
+}
+
+#accept-cookies {
+    padding: 8px 16px;
+    background-color: var(--primary-color);
+    color: var(--text-color-light);
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+/* --- RESPONSIVIDADE (MOBILE) --- */
+@media (max-width: 768px) {
+    .hamburger {
+        display: block; /* Mostra o ícone hamburger */
+    }
+
+    .nav-menu {
+        display: none; /* Esconde o menu normal */
+        position: absolute;
+        top: 60px;
+        left: 0;
+        background-color: var(--primary-color);
+        width: 100%;
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .nav-menu.active {
+        display: flex; /* Mostra o menu quando ativo */
+    }
+
+    .nav-menu li {
+        margin: 15px 0;
+    }
+    
+    .banner-content h1 {
+        font-size: 2rem;
+    }
+
+    .quem-somos-content {
+        flex-direction: column;
+        text-align: center;
+    }
+    
+    .cards-container {
+        flex-direction: column;
+    }
+
+    .sub-footer-content {
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    #cookie-banner {
+        flex-direction: column;
+        text-align: center;
+    }
+}
+
+/* --- PÁGINA DE PERSONAGENS --- */
+
+/* 1. Coloca os cards um ao lado do outro (em formato de grid) */
+.character-grid {
+    display: grid;
+    /* Cria colunas responsivas: elas terão no mínimo 280px e se ajustarão ao espaço */
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 30px; /* Espaçamento entre os cards */
+}
+
+/* 2. Estiliza o card em si */
+.character-card {
+    background: #fff;
+    border-radius: 10px;
+    box-shadow: var(--shadow);
+    overflow: hidden; /* Garante que a imagem não "vaze" das bordas arredondadas */
+    transition: transform 0.3s ease;
+}
+
+.character-card:hover {
+    transform: translateY(-5px); /* Efeito para "levantar" o card ao passar o mouse */
+}
+
+/* 3. Diminui e ajusta o tamanho da imagem DENTRO do card */
+.character-card img {
+    width: 40%;
+    height: 200px; /* << AQUI definimos uma altura fixa para a imagem */
+    object-fit: cover; /* Garante que a imagem cubra a área sem distorcer */
+    display: block;
+}
+
+/* 4. Apenas para organizar o texto dentro do card */
+.character-info {
+    padding: 20px;
+}
+
+.character-info h3 {
+    color: var(--primary-color);
+    margin-bottom: 10px;
+}
+/* --- LAYOUT DA PÁGINA PRINCIPAL COM SIDEBAR --- */
+
+.main-layout {
+    display: flex; /* Cria o layout de colunas */
+    gap: 30px; /* Espaço entre o conteúdo e a sidebar */
+    padding-top: 60px; /* Espaço para o conteúdo não começar colado no banner */
+    align-items: flex-start; /* Alinha os itens no topo */
+}
+
+.content-area {
+    flex: 3; /* Faz a área de conteúdo ocupar a maior parte do espaço (ex: 75%) */
+}
+
+.sidebar-ads {
+    flex: 1; /* Faz a sidebar ocupar o espaço restante (ex: 25%) */
+    position: sticky; /* Faz a sidebar "grudar" na tela durante o scroll */
+    top: 80px; /* Distância do topo (60px do menu + 20px de margem) */
+}
+
+.sidebar-ads h3 {
+    text-align: center;
+    color: #888;
+    font-size: 1rem;
+    margin-bottom: 20px;
+    border-bottom: 1px solid #ddd;
+    padding-bottom: 10px;
+}
+
+.ad-placeholder {
+    background-color: var(--bg-color-light);
+    border: 1px dashed #ccc;
+    padding: 15px;
+    text-align: center;
+    margin-bottom: 20px;
+    border-radius: 5px;
+}
+
+.ad-placeholder img {
+    max-width: 100%;
+    height: auto;
+}
+
+.ad-placeholder p {
+    font-size: 0.9rem;
+    color: #666;
+    margin-top: 10px;
+}
+
+/* --- AJUSTES DE RESPONSIVIDADE PARA A SIDEBAR --- */
+
+/* Em telas menores (tablets e celulares), a sidebar vai para baixo do conteúdo */
+@media (max-width: 992px) {
+    .main-layout {
+        flex-direction: column; /* Empilha as colunas verticalmente */
+    }
+
+    .sidebar-ads {
+        position: static; /* Desativa o efeito "sticky" */
+        width: 100%; /* Faz a sidebar ocupar a largura total */
+        margin-top: 40px;
+    }
+}
+
+/* Ajuste fino nos títulos das seções para alinhar à esquerda no novo layout */
+.content-area .section-container h2 {
+    text-align: left;
+}
+
+/* Para os cards, garantimos que continuem centralizados */
+.content-area #conteudo-principal h2 {
+    text-align: center;
+}
+/* --- AJUSTES PARA ANÚNCIOS NA SIDEBAR DE PERSONAGEM --- */
+
+.sidebar-ad-section {
+    margin-top: 20px; /* Adiciona um espaço entre o perfil e os anúncios */
+    padding-top: 20px;
+    border-top: 1px solid #ddd; /* Cria uma linha divisória */
+}
+
+.ad-title {
+    text-align: center;
+    color: #888;
+    font-size: 1rem;
+    margin-bottom: 20px;
+}
